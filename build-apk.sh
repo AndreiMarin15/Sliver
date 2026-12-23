@@ -16,9 +16,9 @@ mkdir -p "$out" "$out/signing"
 work="$(mktemp -d "$out/work.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/"{classes,dex,gen}
-"$bt/aapt2" compile --dir res -o "$work/res.zip"
-"$bt/aapt2" link -I "$platform" --java "$work/gen" --manifest AndroidManifest.xml -A assets -o "$work/base.apk" "$work/res.zip"
-java -jar "$ecj" -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$platform:$bt/core-lambda-stubs.jar" -d "$work/classes" src/me/arc/sliver/*.java "$work/gen/me/arc/sliver/R.java"
+"$bt/aapt2" compile --dir app/src/main/res -o "$work/res.zip"
+"$bt/aapt2" link -I "$platform" --java "$work/gen" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets -o "$work/base.apk" "$work/res.zip"
+java -jar "$ecj" -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$platform:$bt/core-lambda-stubs.jar" -d "$work/classes" app/src/main/java/me/arc/sliver/*.java "$work/gen/me/arc/sliver/R.java"
 (cd "$work/classes" && zip -q -r ../classes.jar .)
 "$bt/d8" --min-api 26 --lib "$platform" --output "$work/dex" "$work/classes.jar"
 (cd "$work/dex" && zip -q -0 ../base.apk classes*.dex)

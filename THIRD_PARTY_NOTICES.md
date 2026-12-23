@@ -4,8 +4,8 @@ The MIT license at the repository root applies to Sliver's own source and docume
 
 | Font | License notice |
 | --- | --- |
-| Doto | [SIL Open Font License 1.1](assets/licenses/Doto-OFL.txt) |
-| Manrope | [SIL Open Font License 1.1](assets/licenses/manrope-ofl.txt) |
-| Silkscreen | [SIL Open Font License 1.1](assets/licenses/Silkscreen-OFL.txt) |
-| Plus Jakarta Sans | [SIL Open Font License 1.1](assets/licenses/plus-jakarta-sans-OFL.txt) |
-| Fraunces | [SIL Open Font License 1.1](assets/licenses/fraunces-OFL.txt) |
+| Doto | [SIL Open Font License 1.1](app/src/main/assets/licenses/Doto-OFL.txt) |
+| Manrope | [SIL Open Font License 1.1](app/src/main/assets/licenses/manrope-ofl.txt) |
+| Silkscreen | [SIL Open Font License 1.1](app/src/main/assets/licenses/Silkscreen-OFL.txt) |
+| Plus Jakarta Sans | [SIL Open Font License 1.1](app/src/main/assets/licenses/plus-jakarta-sans-OFL.txt) |
+| Fraunces | [SIL Open Font License 1.1](app/src/main/assets/licenses/fraunces-OFL.txt) |

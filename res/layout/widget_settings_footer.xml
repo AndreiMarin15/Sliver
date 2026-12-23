@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="wrap_content"
+ android:orientation="vertical" android:paddingTop="14dp" android:paddingBottom="10dp"
+ android:paddingEnd="4dp">
+ <LinearLayout android:id="@+id/widget_settings_footer" android:layout_width="match_parent" android:layout_height="46dp"
+  android:orientation="horizontal" android:gravity="start|center_vertical" android:paddingStart="11dp" android:paddingEnd="12dp"
+  android:background="@drawable/widget_status_pill" android:contentDescription="Sliver settings">
+  <ImageView android:id="@+id/widget_settings_icon" android:layout_width="19dp" android:layout_height="19dp"
+   android:src="@drawable/widget_gear" android:scaleType="fitCenter" android:importantForAccessibility="no"/>
+  <TextView android:id="@+id/widget_settings_label" android:layout_width="0dp" android:layout_weight="1"
+   android:layout_height="match_parent" android:gravity="center_vertical|start" android:paddingStart="10dp"
+   android:text="Sliver settings" android:textSize="13sp" android:fontFamily="sans-serif-medium"
+   android:textColor="#EEF3FA" android:importantForAccessibility="no" />
+  <TextView android:id="@+id/widget_settings_arrow" android:layout_width="wrap_content" android:layout_height="match_parent"
+   android:gravity="center_vertical|end" android:text="›" android:textSize="20sp"
+   android:textColor="#EEF3FA" android:importantForAccessibility="no" />
+ </LinearLayout>
+</LinearLayout>

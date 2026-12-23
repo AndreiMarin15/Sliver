@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:id="@+id/widget_favorite_group_bar" android:layout_width="match_parent" android:layout_height="43dp"
+ android:orientation="horizontal" android:visibility="gone" android:gravity="center_vertical">
+ <TextView android:id="@+id/widget_favorite_group_0" android:layout_width="0dp" android:layout_height="match_parent"
+  android:layout_weight="1" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+  android:paddingStart="4dp" android:paddingEnd="4dp" android:fontFamily="sans-serif-medium" android:textSize="11sp" />
+ <TextView android:id="@+id/widget_favorite_group_1" android:layout_width="0dp" android:layout_height="match_parent"
+  android:layout_weight="1" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+  android:paddingStart="4dp" android:paddingEnd="4dp" android:fontFamily="sans-serif-medium" android:textSize="11sp" />
+ <TextView android:id="@+id/widget_favorite_group_2" android:layout_width="0dp" android:layout_height="match_parent"
+  android:layout_weight="1" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+  android:paddingStart="4dp" android:paddingEnd="4dp" android:fontFamily="sans-serif-medium" android:textSize="11sp" />
+ <TextView android:id="@+id/widget_favorite_group_3" android:layout_width="0dp" android:layout_height="match_parent"
+  android:layout_weight="1" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+  android:paddingStart="4dp" android:paddingEnd="4dp" android:fontFamily="sans-serif-medium" android:textSize="11sp" />
+ <TextView android:id="@+id/widget_favorite_group_4" android:layout_width="0dp" android:layout_height="match_parent"
+  android:layout_weight="1" android:gravity="center" android:singleLine="true" android:ellipsize="end"
+  android:paddingStart="4dp" android:paddingEnd="4dp" android:fontFamily="sans-serif-medium" android:textSize="11sp" />
+</LinearLayout>

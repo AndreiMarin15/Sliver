@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_app_row"
+ android:layout_width="match_parent" android:layout_height="45dp" android:orientation="horizontal"
+ android:gravity="center_vertical|start" android:paddingStart="2dp" android:paddingEnd="8dp">
+ <ImageView android:id="@+id/widget_app_icon" android:layout_width="28dp" android:layout_height="28dp"
+   android:scaleType="fitCenter" android:src="@drawable/sliver" android:importantForAccessibility="no" />
+ <TextView android:fontFamily="@font/sliver_manrope" android:id="@+id/widget_app_label" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:paddingStart="13dp" android:gravity="center_vertical|start"
+   android:textSize="16sp" android:textColor="#F6F8FD"
+   android:maxLines="1" android:ellipsize="end" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6" />
+ <LinearLayout android:id="@+id/widget_app_notice" android:layout_width="wrap_content"
+  android:layout_height="match_parent" android:visibility="gone" android:gravity="center_vertical"
+  android:orientation="horizontal" android:paddingStart="13dp" android:layout_marginEnd="22dp">
+  <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+   <TextView android:fontFamily="@font/sliver_manrope" android:id="@+id/widget_notice_app" android:layout_width="wrap_content" android:maxWidth="170dp" android:layout_height="wrap_content"
+    android:singleLine="true" android:ellipsize="end" android:textStyle="bold" android:textSize="12sp" android:textColor="#F6F8FD"/>
+   <TextView android:fontFamily="@font/sliver_manrope" android:id="@+id/widget_notice_preview" android:layout_width="wrap_content" android:maxWidth="170dp" android:layout_height="wrap_content"
+    android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#DBE4F1"/>
+  </LinearLayout>
+  <TextView android:fontFamily="@font/sliver_manrope" android:id="@+id/widget_notice_chevron" android:layout_width="26dp" android:layout_height="match_parent" android:gravity="center"
+   android:text="›" android:textSize="21sp" android:textColor="#DBE4F1" android:importantForAccessibility="no"/>
+ </LinearLayout>
+ <FrameLayout android:id="@+id/widget_app_open_space" android:layout_width="0dp" android:layout_weight="1"
+  android:layout_height="match_parent" android:importantForAccessibility="no" />
+</LinearLayout>

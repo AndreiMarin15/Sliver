@@ -1,0 +1,10 @@
+<resources>
+ <style name="SliverPanelAnimation">
+  <item name="android:windowEnterAnimation">@anim/sliver_panel_enter</item>
+  <item name="android:windowExitAnimation">@anim/sliver_panel_exit</item>
+ </style>
+ <style name="SliverCenteredPanelAnimation">
+  <item name="android:windowEnterAnimation">@anim/sliver_panel_center_enter</item>
+  <item name="android:windowExitAnimation">@anim/sliver_panel_center_exit</item>
+ </style>
+</resources>

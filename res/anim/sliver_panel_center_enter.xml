@@ -1,0 +1,5 @@
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+ android:shareInterpolator="true" android:interpolator="@android:anim/decelerate_interpolator">
+ <alpha android:fromAlpha="0.16" android:toAlpha="1" android:duration="158"/>
+ <translate android:fromYDelta="2%" android:toYDelta="0%" android:duration="158"/>
+</set>

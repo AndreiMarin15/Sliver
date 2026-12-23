@@ -1,0 +1,40 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_letter_picker_root" android:layout_width="match_parent"
+ android:layout_height="match_parent" android:orientation="vertical" android:padding="4dp"
+ android:background="@android:color/transparent">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+  <TextView android:id="@+id/widget_letter_a" style="@style/WidgetLetterCell" android:text="A" />
+  <TextView android:id="@+id/widget_letter_b" style="@style/WidgetLetterCell" android:text="B" />
+  <TextView android:id="@+id/widget_letter_c" style="@style/WidgetLetterCell" android:text="C" />
+  <TextView android:id="@+id/widget_letter_d" style="@style/WidgetLetterCell" android:text="D" />
+  <TextView android:id="@+id/widget_letter_e" style="@style/WidgetLetterCell" android:text="E" />
+  <TextView android:id="@+id/widget_letter_f" style="@style/WidgetLetterCell" android:text="F" />
+  <TextView android:id="@+id/widget_letter_g" style="@style/WidgetLetterCell" android:text="G" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+  <TextView android:id="@+id/widget_letter_h" style="@style/WidgetLetterCell" android:text="H" />
+  <TextView android:id="@+id/widget_letter_i" style="@style/WidgetLetterCell" android:text="I" />
+  <TextView android:id="@+id/widget_letter_j" style="@style/WidgetLetterCell" android:text="J" />
+  <TextView android:id="@+id/widget_letter_k" style="@style/WidgetLetterCell" android:text="K" />
+  <TextView android:id="@+id/widget_letter_l" style="@style/WidgetLetterCell" android:text="L" />
+  <TextView android:id="@+id/widget_letter_m" style="@style/WidgetLetterCell" android:text="M" />
+  <TextView android:id="@+id/widget_letter_n" style="@style/WidgetLetterCell" android:text="N" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+  <TextView android:id="@+id/widget_letter_o" style="@style/WidgetLetterCell" android:text="O" />
+  <TextView android:id="@+id/widget_letter_p" style="@style/WidgetLetterCell" android:text="P" />
+  <TextView android:id="@+id/widget_letter_q" style="@style/WidgetLetterCell" android:text="Q" />
+  <TextView android:id="@+id/widget_letter_r" style="@style/WidgetLetterCell" android:text="R" />
+  <TextView android:id="@+id/widget_letter_s" style="@style/WidgetLetterCell" android:text="S" />
+  <TextView android:id="@+id/widget_letter_t" style="@style/WidgetLetterCell" android:text="T" />
+  <TextView android:id="@+id/widget_letter_u" style="@style/WidgetLetterCell" android:text="U" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+  <TextView android:id="@+id/widget_letter_v" style="@style/WidgetLetterCell" android:text="V" />
+  <TextView android:id="@+id/widget_letter_w" style="@style/WidgetLetterCell" android:text="W" />
+  <TextView android:id="@+id/widget_letter_x" style="@style/WidgetLetterCell" android:text="X" />
+  <TextView android:id="@+id/widget_letter_y" style="@style/WidgetLetterCell" android:text="Y" />
+  <TextView android:id="@+id/widget_letter_z" style="@style/WidgetLetterCell" android:text="Z" />
+  <TextView android:id="@+id/widget_letter_misc" style="@style/WidgetLetterCell" android:text="#" />
+  <TextView android:id="@+id/widget_letter_close" style="@style/WidgetLetterCell" android:text="⚙" />
+ </LinearLayout>
+</LinearLayout>

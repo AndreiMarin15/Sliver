@@ -1,0 +1,7 @@
+<resources>
+ <style name="SliverScrollOverlay">
+  <item name="android:colorAccent">#D8D8D8</item>
+  <item name="android:colorControlActivated">#E6E6E6</item>
+  <item name="android:colorControlNormal">#BDBDBD</item>
+ </style>
+</resources>

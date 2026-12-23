@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+ android:width="128dp" android:height="128dp" android:viewportWidth="128" android:viewportHeight="128">
+ <!-- Edge decoration only, not a frame or a container. -->
+ <path android:fillColor="#2079486F" android:pathData="M104,16h2v3h3v2h-3v3h-2v-3h-3v-2h3z M115,37h2v3h3v2h-3v3h-2v-3h-3v-2h3z M96,36h2v2h-2z M121,62h2v2h-2z M107,75h2v3h3v2h-3v3h-2v-3h-3v-2h3z M17,96h2v3h3v2h-3v3h-2v-3h-3v-2h3z M31,109h2v2h-2z M12,113h2v2h-2z M70,110h2v2h-2z M93,100h2v2h-2z"/>
+ <path android:fillColor="#176B4169" android:pathData="M111,107h7v3h4v5h6v13h-29v-5h3v-6h4v-5h5z M86,117h5v3h4v4h6v4h-27v-4h5v-3h7z"/>
+ <path android:fillColor="#21EBC8DB" android:pathData="M111,113h7v2h4v4h6v9h-26v-5h4v-5h5z M85,122h9v3h7v3h-24v-2h4v-2h4z"/>
+ <path android:fillColor="#41864772" android:pathData="M105,48h3v1h2v-1h3v4h-1v2h-1v1h-1v1h-2v-1h-1v-1h-1v-2h-1z M41,113h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
+</vector>

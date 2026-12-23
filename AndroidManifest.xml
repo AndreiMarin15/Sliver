@@ -1,0 +1,87 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="me.arc.sliver" android:versionCode="281" android:versionName="6.45">
+ <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.READ_CALENDAR"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+ <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <uses-permission android:name="android.permission.BIND_APPWIDGET"/>
+ <queries>
+  <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.SECONDARY_HOME"/></intent><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+  <intent><action android:name="org.adw.launcher.THEMES"/></intent>
+  <intent><action android:name="org.adw.ActivityStarter.THEMES"/></intent>
+  <intent><action android:name="com.gau.go.launcherex.theme"/></intent>
+  <intent><action android:name="app.lawnchair.icons.THEMED_ICON"/></intent>
+  <intent><action android:name="android.intent.action.MAIN"/><category android:name="com.anddoes.launcher.THEME"/></intent>
+  <intent><action android:name="android.intent.action.MAIN"/><category android:name="org.adw.launcher.THEMES"/></intent>
+ </queries>
+ <application android:label="Sliver" android:icon="@mipmap/sliver_launcher" android:roundIcon="@mipmap/sliver_launcher" android:theme="@style/Sliver" android:allowBackup="false" android:usesCleartextTraffic="false">
+  <activity android:name=".MainActivity" android:exported="true" android:resizeableActivity="true" android:windowSoftInputMode="adjustResize">
+    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity android:name=".SliverInnerHome" android:exported="true" android:excludeFromRecents="true"
+   android:resizeableActivity="true" android:theme="@style/SliverInner" android:taskAffinity="me.arc.sliver.innerhome"
+   android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.HOME"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+   </intent-filter>
+  </activity>
+  <activity android:name=".InnerHomeSettings" android:exported="false" android:resizeableActivity="true"/>
+  <activity android:name=".WidgetSettings" android:taskAffinity="me.arc.sliver.coversettings" android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true" android:windowSoftInputMode="adjustResize"/>
+  <activity android:name=".WidgetLaunch" android:theme="@android:style/Theme.NoDisplay" android:exported="false" android:noHistory="true" android:excludeFromRecents="true" android:taskAffinity="me.arc.sliver.dispatch"/>
+  <activity android:name=".SliverNotice" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:resizeableActivity="true" android:theme="@style/SliverNotice" android:taskAffinity="me.arc.sliver.notice"/>
+  <activity android:name=".WidgetSearch" android:taskAffinity="me.arc.sliver.coversearch" android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true" android:windowSoftInputMode="stateAlwaysVisible|adjustResize"/>
+  <activity android:name=".QuickCardScrub" android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
+   android:resizeableActivity="true" android:theme="@style/SliverQuickScrub" android:taskAffinity="me.arc.sliver.cardscrub"/>
+  <activity android:name=".CardScrub" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:resizeableActivity="true" android:theme="@style/Sliver" android:taskAffinity="me.arc.sliver.cardscrub"/>
+  <activity android:name=".CoverTools" android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true" android:taskAffinity="me.arc.sliver.covertools"/>
+  <service android:name=".WidgetStatusJob" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
+  <receiver android:name=".WidgetPageNav" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+  </receiver>
+  <receiver android:name=".CoverWidget" android:label="@string/widget_label" android:exported="false">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/cover_widget"/>
+  </receiver>
+  <receiver android:name=".FlexWidget" android:label="@string/flex_widget_label" android:exported="false">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/flex_widget"/>
+   <meta-data android:name="com.samsung.android.appwidget.provider" android:resource="@xml/flex_widget_samsung"/>
+  </receiver>
+  <activity android:name=".SliverLab" android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true" android:taskAffinity="me.arc.sliver.widgetinbox"/>
+  <activity android:name=".WidgetNoticeSheet" android:theme="@style/SliverNoticeSheet" android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true" android:taskAffinity="me.arc.sliver.noticepanel"/>
+  <receiver android:name=".WidgetMediaAction" android:exported="false"/>
+  <activity android:name=".WidgetMedia" android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true" android:taskAffinity="me.arc.sliver.widgetmedia"/>
+  <service android:name=".LabNotifications" android:label="Sliver notifications and media" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+   <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+  </service>
+  <activity android:name=".QuickCapture" android:exported="false" android:resizeableActivity="true"
+   android:excludeFromRecents="true" android:taskAffinity="me.arc.sliver.quickcapture" android:windowSoftInputMode="adjustResize"/>
+  <activity android:name=".FavoriteGroupsEditor" android:exported="false" android:resizeableActivity="true" android:windowSoftInputMode="adjustResize"/>
+  <activity android:name=".GlanceStack" android:theme="@style/SliverNoticeSheet"
+   android:exported="false" android:excludeFromRecents="true" android:resizeableActivity="true"
+   android:taskAffinity="me.arc.sliver.glancestack"/>
+  <receiver android:name=".DynamicClockDetails" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+  </receiver>
+  <activity android:name=".CoverLetterJump" android:theme="@style/SliverNoticeSheet" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="me.arc.sliver.letterjump"/>
+  <activity android:name=".DirectCoverSetup" android:exported="false"/>
+  <activity android:name=".CoverGridWidgetSettings" android:exported="false" android:resizeableActivity="true" android:launchMode="singleTop"/>
+  <activity android:name=".CoverShortcutsSettings" android:taskAffinity="me.arc.sliver.covershortcuts" android:excludeFromRecents="true" android:exported="false" android:resizeableActivity="true"/>
+  <activity android:name=".DirectCoverWallpaperSettings" android:exported="false" android:resizeableActivity="true"/>
+  <activity android:name=".DirectCoverHome" android:exported="false" android:theme="@style/SliverDirectCover"
+   android:excludeFromRecents="true" android:resizeableActivity="true" android:taskAffinity="me.arc.sliver.directhome"
+   android:launchMode="singleTop" android:windowSoftInputMode="adjustResize"/>
+  <receiver android:name=".DirectCoverBoot" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>
+  <receiver android:name=".DirectCoverUpgrade" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+  </receiver>
+  <service android:name=".DirectCoverService" android:exported="false" android:foregroundServiceType="specialUse">
+   <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+    android:value="User-started Galaxy Z Flip cover display launcher shortcut, active only on its unlocked folded cover display"/>
+  </service>
+ </application>
+</manifest>

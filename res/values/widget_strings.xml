@@ -1,0 +1,7 @@
+<resources>
+<string name="widget_label">Sliver · Transparent home</string>
+<string name="widget_description">Transparent clock, date, and Sliver favorites that use the host wallpaper.</string>
+<string name="widget_apps">All apps ›</string>
+<string name="widget_pin_hint">Open Sliver to pin favorites</string>
+<string name="flex_widget_label">Sliver Cover Home</string>
+</resources>

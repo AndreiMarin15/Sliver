@@ -1,0 +1,4 @@
+<resources><style name="SliverDirectCover" parent="Sliver">
+ <item name="android:windowDisablePreview">true</item>
+ <item name="android:windowAnimationStyle">@null</item>
+</style></resources>

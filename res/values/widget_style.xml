@@ -1,0 +1,16 @@
+<resources><style name="SliverWidgetRow">
+ <item name="android:layout_width">match_parent</item><item name="android:layout_height">32dp</item>
+ <item name="android:textColor">#F6F8FD</item><item name="android:textSize">15sp</item><item name="android:fontFamily">sans-serif-medium</item>
+ <item name="android:ellipsize">end</item><item name="android:maxLines">1</item><item name="android:gravity">center_vertical|start</item>
+ <item name="android:shadowColor">#CC000000</item><item name="android:shadowRadius">3</item><item name="android:shadowDy">1.8</item>
+</style>
+<style name="WidgetIndex">
+ <item name="android:layout_width">match_parent</item><item name="android:layout_height">0dp</item><item name="android:layout_weight">1</item>
+ <item name="android:gravity">center</item><item name="android:textColor">#C9D6ED</item><item name="android:textSize">10sp</item>
+ <item name="android:fontFamily">sans-serif-medium</item><item name="android:shadowColor">#DD000000</item><item name="android:shadowRadius">2</item>
+</style>
+<style name="WidgetLetterCell">
+ <item name="android:layout_width">0dp</item><item name="android:layout_height">match_parent</item><item name="android:layout_weight">1</item>
+ <item name="android:gravity">center</item><item name="android:textSize">18sp</item><item name="android:textColor">#F2F5FB</item>
+ <item name="android:fontFamily">sans-serif-medium</item><item name="android:shadowColor">#DD000000</item><item name="android:shadowRadius">3</item>
+</style></resources>

@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+  android:orientation="vertical" android:gravity="center_vertical|start" android:paddingStart="12dp" android:paddingEnd="12dp"
+  android:paddingTop="2dp" android:paddingBottom="2dp" android:background="@android:color/transparent">
+  <TextClock android:id="@+id/widget_clock" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textSize="43sp" android:textColor="#F6F8FD" android:fontFamily="sans-serif-light"
+    android:includeFontPadding="false" android:letterSpacing="-0.06" android:maxLines="1" android:shadowColor="#CC000000" android:shadowRadius="3.5" android:shadowDy="2" />
+  <TextClock android:id="@+id/widget_date" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:format12Hour="EEE, MMM d" android:format24Hour="EEE, MMM d" android:textSize="12sp" android:textColor="#E9EFF9" android:fontFamily="sans-serif-medium"
+    android:includeFontPadding="false" android:letterSpacing="0.08" android:paddingBottom="3dp" android:shadowColor="#CC000000" android:shadowRadius="2.5" android:shadowDy="1.5" />
+  <LinearLayout android:id="@+id/widget_pin_slot_a" android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+   <ImageView android:id="@+id/widget_pin_icon_a" android:layout_width="22dp" android:layout_height="22dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver" />
+   <TextView android:id="@+id/widget_pin_a" android:visibility="gone" style="@style/SliverWidgetRow" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="8dp" />
+  </LinearLayout>
+  <LinearLayout android:id="@+id/widget_pin_slot_b" android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+   <ImageView android:id="@+id/widget_pin_icon_b" android:layout_width="22dp" android:layout_height="22dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver" />
+   <TextView android:id="@+id/widget_pin_b" android:visibility="gone" style="@style/SliverWidgetRow" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="8dp" />
+  </LinearLayout>
+  <LinearLayout android:id="@+id/widget_pin_slot_c" android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+   <ImageView android:id="@+id/widget_pin_icon_c" android:layout_width="22dp" android:layout_height="22dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver" />
+   <TextView android:id="@+id/widget_pin_c" android:visibility="gone" style="@style/SliverWidgetRow" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="8dp" />
+  </LinearLayout>
+  <LinearLayout android:id="@+id/widget_pin_slot_d" android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+   <ImageView android:id="@+id/widget_pin_icon_d" android:layout_width="22dp" android:layout_height="22dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver" />
+   <TextView android:id="@+id/widget_pin_d" android:visibility="gone" style="@style/SliverWidgetRow" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="8dp" />
+  </LinearLayout>
+</LinearLayout>

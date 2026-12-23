@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:id="@+id/widget_live_controls" android:layout_width="match_parent" android:layout_height="46dp"
+ android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp"
+ android:paddingEnd="6dp" android:visibility="gone">
+ <LinearLayout android:id="@+id/widget_live_media" android:layout_width="0dp" android:layout_weight="1"
+  android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical"
+  android:paddingStart="3dp" android:paddingEnd="3dp">
+  <TextView android:id="@+id/widget_media_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+   android:singleLine="true" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:textSize="13sp"
+   android:textColor="#F1F4F9" android:text="Now Playing"/>
+  <TextView android:id="@+id/widget_media_state" android:layout_width="match_parent" android:layout_height="wrap_content"
+   android:singleLine="true" android:ellipsize="end" android:textSize="10sp" android:textColor="#BECBDD" android:visibility="gone"/>
+ </LinearLayout>
+ <ImageView android:id="@+id/widget_media_prev" android:background="@drawable/widget_press_feedback" android:layout_width="36dp" android:layout_height="match_parent"
+  android:padding="8dp" android:scaleType="centerInside" android:visibility="gone" android:contentDescription="Previous track"/>
+ <ImageView android:id="@+id/widget_media_toggle" android:background="@drawable/widget_press_feedback" android:layout_width="40dp" android:layout_height="match_parent"
+  android:padding="7dp" android:scaleType="centerInside" android:visibility="gone" android:contentDescription="Play or pause"/>
+ <ImageView android:id="@+id/widget_media_next" android:background="@drawable/widget_press_feedback" android:layout_width="36dp" android:layout_height="match_parent"
+  android:padding="8dp" android:scaleType="centerInside" android:visibility="gone" android:contentDescription="Next track"/>
+ <ImageView android:id="@+id/widget_media_dismiss" android:background="@drawable/widget_press_feedback" android:layout_width="37dp" android:layout_height="match_parent"
+  android:padding="9dp" android:scaleType="centerInside" android:visibility="gone" android:contentDescription="Dismiss paused track"/>
+</LinearLayout>

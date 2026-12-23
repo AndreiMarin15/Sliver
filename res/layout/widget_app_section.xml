@@ -1,0 +1,5 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_app_label"
+ android:layout_width="match_parent" android:layout_height="27dp" android:paddingStart="2dp"
+ android:gravity="center_vertical|start" android:textSize="11sp" android:textColor="#DDE7F8"
+ android:fontFamily="sans-serif-medium" android:letterSpacing="0.14" android:importantForAccessibility="yes"
+ android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6" />

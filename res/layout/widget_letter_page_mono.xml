@@ -1,0 +1,62 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_page_root"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+ android:gravity="start|top" android:paddingStart="2dp" android:paddingEnd="8dp" android:background="@android:color/transparent">
+ <TextView android:id="@+id/widget_page_indicator" android:layout_width="match_parent" android:layout_height="25dp"
+  android:gravity="end|center_vertical" android:paddingEnd="7dp" android:textSize="15sp"
+  android:textColor="#E4ECFC" android:fontFamily="monospace" android:letterSpacing=".07"
+  android:includeFontPadding="false" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.5"/>
+ <LinearLayout android:id="@+id/pager_row_0" android:layout_width="match_parent" android:layout_height="37dp"
+  android:orientation="horizontal" android:gravity="center_vertical|start" android:visibility="gone">
+  <ImageView android:id="@+id/pager_icon_0" android:layout_width="25dp" android:layout_height="25dp"
+   android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver"/>
+  <TextView android:id="@+id/pager_name_0" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:gravity="center_vertical|start" android:paddingStart="12dp"
+   android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="15sp"
+   android:textColor="#F6F8FD" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/pager_row_1" android:layout_width="match_parent" android:layout_height="37dp"
+  android:orientation="horizontal" android:gravity="center_vertical|start" android:visibility="gone">
+  <ImageView android:id="@+id/pager_icon_1" android:layout_width="25dp" android:layout_height="25dp"
+   android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver"/>
+  <TextView android:id="@+id/pager_name_1" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:gravity="center_vertical|start" android:paddingStart="12dp"
+   android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="15sp"
+   android:textColor="#F6F8FD" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/pager_row_2" android:layout_width="match_parent" android:layout_height="37dp"
+  android:orientation="horizontal" android:gravity="center_vertical|start" android:visibility="gone">
+  <ImageView android:id="@+id/pager_icon_2" android:layout_width="25dp" android:layout_height="25dp"
+   android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver"/>
+  <TextView android:id="@+id/pager_name_2" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:gravity="center_vertical|start" android:paddingStart="12dp"
+   android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="15sp"
+   android:textColor="#F6F8FD" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/pager_row_3" android:layout_width="match_parent" android:layout_height="37dp"
+  android:orientation="horizontal" android:gravity="center_vertical|start" android:visibility="gone">
+  <ImageView android:id="@+id/pager_icon_3" android:layout_width="25dp" android:layout_height="25dp"
+   android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver"/>
+  <TextView android:id="@+id/pager_name_3" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:gravity="center_vertical|start" android:paddingStart="12dp"
+   android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="15sp"
+   android:textColor="#F6F8FD" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/pager_row_4" android:layout_width="match_parent" android:layout_height="37dp"
+  android:orientation="horizontal" android:gravity="center_vertical|start" android:visibility="gone">
+  <ImageView android:id="@+id/pager_icon_4" android:layout_width="25dp" android:layout_height="25dp"
+   android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver"/>
+  <TextView android:id="@+id/pager_name_4" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:gravity="center_vertical|start" android:paddingStart="12dp"
+   android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="15sp"
+   android:textColor="#F6F8FD" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/pager_row_5" android:layout_width="match_parent" android:layout_height="37dp"
+  android:orientation="horizontal" android:gravity="center_vertical|start" android:visibility="gone">
+  <ImageView android:id="@+id/pager_icon_5" android:layout_width="25dp" android:layout_height="25dp"
+   android:scaleType="fitCenter" android:importantForAccessibility="no" android:src="@drawable/sliver"/>
+  <TextView android:id="@+id/pager_name_5" android:layout_width="0dp" android:layout_height="match_parent"
+   android:layout_weight="1" android:gravity="center_vertical|start" android:paddingStart="12dp"
+   android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="15sp"
+   android:textColor="#F6F8FD" android:shadowColor="#DD000000" android:shadowRadius="3" android:shadowDy="1.6"/>
+ </LinearLayout>
+</LinearLayout>

@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.favorites.FavoriteRecovery;
+import me.arc.sliver.icons.IconPackRevision;
+import me.arc.sliver.icons.InstalledIconPack;
+
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;

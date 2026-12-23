@@ -6,7 +6,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
-final class WidgetLiveRefresh {
+public final class WidgetLiveRefresh {
  private static final Handler main=new Handler(Looper.getMainLooper());
  private static Context app;
  private static boolean pending;
@@ -29,14 +29,14 @@ final class WidgetLiveRefresh {
   main.removeCallbacks(settledDismiss);
   main.postDelayed(settledDismiss,440);
  }
- static void requestImmediate(final Context context){
+ public static void requestImmediate(final Context context){
   if(Looper.myLooper()!=Looper.getMainLooper()){
    main.post(new Runnable(){public void run(){requestImmediate(context);}});return;
   }
   app=context.getApplicationContext();
   main.removeCallbacks(redraw);pending=true;main.post(redraw);
  }
- static void request(final Context context){
+ public static void request(final Context context){
   if(Looper.myLooper()!=Looper.getMainLooper()){
    main.post(new Runnable(){public void run(){request(context);}});return;
   }

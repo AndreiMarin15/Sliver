@@ -30,9 +30,22 @@ The output is `build/Sliver-6.45-reconciled.apk`. The script creates a local deb
 
 ## Layout
 
-- `app/src/main/java/me/arc/sliver/`: Java app, widget, cover panels, and settings
+- `app/src/main/java/me/arc/sliver/`: Android Activity, Service, Receiver and widget entry points, plus tightly coupled launcher hosts and their adapters. These keep their existing fully qualified names for platform compatibility.
+- `app/src/main/java/me/arc/sliver/appearance/`: themes, surfaces, wallpaper and typography.
+- `app/src/main/java/me/arc/sliver/backup/`: profile and backup archive formats.
+- `app/src/main/java/me/arc/sliver/calendar/`: calendar occurrence data and actions.
+- `app/src/main/java/me/arc/sliver/clock/`: clock layouts, battery indicators and day phases.
+- `app/src/main/java/me/arc/sliver/cover/`: Direct Cover lifecycle, display handoff and unlock policies.
+- `app/src/main/java/me/arc/sliver/favorites/`: Favorites groups, shortcuts and app matching.
+- `app/src/main/java/me/arc/sliver/icons/`: icon pack mapping, override files and rendering.
+- `app/src/main/java/me/arc/sliver/navigation/`: A–Z scrub, grid, gestures and navigation policies.
+- `app/src/main/java/me/arc/sliver/notifications/`: notification grouping, expansion, presentation and dismissal.
+- `app/src/main/java/me/arc/sliver/nowbar/`: media, glance and idle card selection.
+- `app/src/main/java/me/arc/sliver/settings/`: settings search, layout and first-run policy.
+- `app/src/main/java/me/arc/sliver/ui/`: shared glyphs, haptics, surfaces and interaction motion.
+- `app/src/main/java/me/arc/sliver/widget/`: widget status and refresh policy.
 - `app/src/main/res/` and `app/src/main/assets/`: Android resources and third-party font notices
-- `app/src/test/java/me/arc/sliver/`: JVM regression classes.
+- `app/src/test/java/me/arc/sliver/`: JVM regression classes, colocated by feature package under the test source set where possible.
 - `tests/regression/`: Python layout and source regression tests. Run them from repository root with `python3 -m unittest discover -s tests/regression -p 'test_*.py'`.
 - `docs/`: changelog and design QA.
 

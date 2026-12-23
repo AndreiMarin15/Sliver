@@ -1,5 +1,10 @@
 package me.arc.sliver;
 
+import me.arc.sliver.clock.BatteryDisplay;
+import me.arc.sliver.nowbar.DndGlance;
+import me.arc.sliver.nowbar.GrabGlance;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;

@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.nowbar.CoverIdleChoice;
+import me.arc.sliver.nowbar.IdleStackPolicy;
+import me.arc.sliver.ui.CoverHaptics;
+
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.widget.RadioButton;

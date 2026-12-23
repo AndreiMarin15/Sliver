@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.appwidget.AppWidgetManager;

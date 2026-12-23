@@ -1,8 +1,7 @@
-from pathlib import Path
+from java_source import java_file
 import unittest
-ROOT=Path(__file__).resolve().parents[2]/"app/src/main/java/me/arc/sliver"
 def java(name):
-    return (ROOT/(name+".java")).read_text()
+    return java_file((name+".java")).read_text()
 class CoverNoDim(unittest.TestCase):
     def test_panels_animate_only_the_sheet_and_keep_outside_actions(self):
         quick=java("DirectCoverQuickSettings")

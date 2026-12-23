@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.cover.CoverUnlockPolicy;
+
 import android.app.KeyguardManager;
 import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;

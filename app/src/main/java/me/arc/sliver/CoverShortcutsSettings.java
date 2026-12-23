@@ -1,5 +1,19 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.calendar.CoverEventActions;
+import me.arc.sliver.navigation.CoverDockPolicy;
+import me.arc.sliver.nowbar.CoverBottomSlot;
+import me.arc.sliver.nowbar.CoverIdleChoice;
+import me.arc.sliver.nowbar.IdleStackPolicy;
+import me.arc.sliver.settings.SettingsSurface;
+import me.arc.sliver.ui.SliverGlyph;
+import me.arc.sliver.ui.SliverMotion;
+import me.arc.sliver.ui.SliverPanel;
+import me.arc.sliver.ui.SliverPress;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -8,7 +22,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import me.arc.sliver.CoverDockPolicy.Shortcut;
+import me.arc.sliver.navigation.CoverDockPolicy.Shortcut;
 
 /** Three individually assigned slots without adding another toolbar to the cover. */
 public final class CoverShortcutsSettings extends Activity {

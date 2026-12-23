@@ -1,5 +1,8 @@
 package me.arc.sliver;
 
+import me.arc.sliver.navigation.CoverGridPolicy;
+import me.arc.sliver.navigation.GridHomeGesture;
+
 public class CoverGridPagesTest {
  public static void main(String[] args){
   check(CoverGridPolicy.pageCount(0,4)==1,"empty stays on home");

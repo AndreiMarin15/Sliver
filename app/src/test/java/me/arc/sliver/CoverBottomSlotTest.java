@@ -1,4 +1,6 @@
 package me.arc.sliver;
+
+import me.arc.sliver.nowbar.CoverBottomSlot;
 public final class CoverBottomSlotTest {
  private static void check(boolean yes){if(!yes)throw new AssertionError();}
  public static void main(String[] a){

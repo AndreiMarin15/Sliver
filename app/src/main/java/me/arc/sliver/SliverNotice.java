@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.ui.SliverMotion;
+import me.arc.sliver.ui.SliverPanel;
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.Gravity;

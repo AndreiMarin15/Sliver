@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.nowbar.WidgetLiveMedia;
+import me.arc.sliver.ui.SliverGlyph;
+
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.ActivityOptions;

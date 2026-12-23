@@ -1,5 +1,10 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.navigation.CoverGridPolicy;
+import me.arc.sliver.settings.SettingsSurface;
+import me.arc.sliver.ui.SliverPanel;
+
 import android.app.Activity;
 import android.app.role.RoleManager;
 import android.content.Intent;

@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.clock.CoverClockStyle;
+import me.arc.sliver.navigation.CoverReturnLayouts;
+
 import android.appwidget.AppWidgetManager;
 import android.content.*;
 import android.content.res.Resources;

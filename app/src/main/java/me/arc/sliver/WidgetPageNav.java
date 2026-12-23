@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.favorites.FavoriteGroups;
+import me.arc.sliver.navigation.CoverCards;
+import me.arc.sliver.navigation.NavigationRetirement;
+
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.BroadcastReceiver;

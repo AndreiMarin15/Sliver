@@ -1,5 +1,10 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.settings.SettingsSurface;
+import me.arc.sliver.ui.SliverPress;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -17,7 +22,7 @@ public final class SliverLab extends Activity {
  private PopupStyle ui;
  private SettingsSurface surface;
  private SharedPreferences prefs;
- static final String WIDGET_NOTICES="widget_live_notifications", WIDGET_MEDIA="widget_live_media";
+ public static final String WIDGET_NOTICES="widget_live_notifications", WIDGET_MEDIA="widget_live_media";
  static final String COVER_ARTWORK="direct_cover_media_artwork";
  private Boolean lastGrant;
  @Override public void onCreate(Bundle state){

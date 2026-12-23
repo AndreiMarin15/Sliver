@@ -1,5 +1,12 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PhoneEditions;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.icons.AppIconOverrides;
+import me.arc.sliver.icons.InstalledIconPack;
+import me.arc.sliver.icons.PhoneEditionIcons;
+import me.arc.sliver.icons.WidgetIconRenderer;
+
 import android.content.Context;
 import android.content.ComponentName;
 import android.content.pm.LauncherApps;

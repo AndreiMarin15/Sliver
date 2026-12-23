@@ -1,5 +1,8 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.notifications.NoticeSheet;
+
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;

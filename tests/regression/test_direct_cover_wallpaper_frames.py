@@ -1,9 +1,8 @@
+from java_source import java_file
 """Host checks of renderer state and the apply-to-overlay path, without Samsung hardware."""
-from pathlib import Path
 import unittest
-ROOT=Path(__file__).resolve().parents[2]/"app/src/main/java/me/arc/sliver"
 def java(name):
-    return (ROOT/(name+".java")).read_text()
+    return java_file((name+".java")).read_text()
 class CoverWallpaperFrames(unittest.TestCase):
     def test_shader_paint_never_gets_translucent_line_color(self):
         source=java("DirectCoverWallpapers")

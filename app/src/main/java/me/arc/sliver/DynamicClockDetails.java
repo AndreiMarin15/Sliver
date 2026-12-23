@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.clock.ClockDayPhase;
+import me.arc.sliver.clock.CoverClockStyle;
+
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

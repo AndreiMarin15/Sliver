@@ -1,5 +1,19 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.DesignEditions;
+import me.arc.sliver.appearance.DirectCoverWallpapers;
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.appearance.SliverFonts;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.appearance.WallpaperHalo;
+import me.arc.sliver.appearance.WidgetWallpaper;
+import me.arc.sliver.clock.BatteryDisplay;
+import me.arc.sliver.clock.CoverClockStyle;
+import me.arc.sliver.icons.AppIconSize;
+import me.arc.sliver.navigation.CoverGridPolicy;
+import me.arc.sliver.navigation.CoverGridWidgets;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;

@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.favorites.CoverAllowlist;
+import me.arc.sliver.notifications.NowNoticeTarget;
+import me.arc.sliver.nowbar.GrabGlance;
+
 import android.app.Notification;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -11,7 +15,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /** Structured public progress or a narrow ongoing legacy status. No private extras or notification body. */
-final class SliverLiveActivity {
+public final class SliverLiveActivity {
  // Public Notification.FLAG_PROMOTED_ONGOING (API 36); Sliver also compiles against API 35.
  private static final int PROMOTED=0x00040000;
  private static final Pattern ROUTE=Pattern.compile("\\b(?:navigation|navigating|route guidance|directions in progress)\\b");

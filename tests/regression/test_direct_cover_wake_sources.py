@@ -1,9 +1,9 @@
-from pathlib import Path
+from java_source import java_file
 import unittest
 
 
 class DirectCoverWakeClockTest(unittest.TestCase):
-    service = Path('app/src/main/java/me/arc/sliver/DirectCoverService.java').read_text()
+    service = java_file('DirectCoverService.java').read_text()
 
     def test_sleep_clock_includes_suspend(self):
         self.assertIn('wake.screenOff(SystemClock.elapsedRealtime())', self.service)

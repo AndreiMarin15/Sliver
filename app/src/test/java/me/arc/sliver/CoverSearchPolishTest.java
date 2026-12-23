@@ -1,5 +1,8 @@
 package me.arc.sliver;
 
+import me.arc.sliver.favorites.CoverAppMatch;
+import me.arc.sliver.favorites.CoverFavoriteActions;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 

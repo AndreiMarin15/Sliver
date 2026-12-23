@@ -1,8 +1,8 @@
+from java_source import java_file
 from pathlib import Path
 import unittest
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT/"app/src/main/java/me/arc/sliver"
 A="{http://schemas.android.com/apk/res/android}"
 class InnerHomeIsolation(unittest.TestCase):
     def test_manifest_keeps_separate_home_candidate(self):
@@ -18,9 +18,9 @@ class InnerHomeIsolation(unittest.TestCase):
         direct=next(v for v in app.findall("service") if v.get(A+"name")==".DirectCoverService")
         self.assertEqual(direct.get(A+"exported"),"false")
     def test_home_request_is_explicit_and_not_a_cover_requirement(self):
-        settings=(SRC/"InnerHomeSettings.java").read_text()
-        cover=(SRC/"DirectCoverService.java").read_text()
-        home=(SRC/"SliverInnerHome.java").read_text()
+        settings=java_file("InnerHomeSettings.java").read_text()
+        cover=java_file("DirectCoverService.java").read_text()
+        home=java_file("SliverInnerHome.java").read_text()
         self.assertIn("Choose Sliver as default",settings)
         self.assertIn("roles.createRequestRoleIntent(RoleManager.ROLE_HOME)",settings)
         self.assertNotIn("ROLE_HOME",cover)

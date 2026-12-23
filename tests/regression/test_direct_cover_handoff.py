@@ -1,9 +1,9 @@
-from pathlib import Path
+from java_source import java_file
 import unittest
 
 
 class DirectCoverHandoffTest(unittest.TestCase):
-    service = Path('app/src/main/java/me/arc/sliver/DirectCoverService.java').read_text()
+    service = java_file('DirectCoverService.java').read_text()
 
     def between(self, start, end):
         return self.service.split(start, 1)[1].split(end, 1)[0]

@@ -9,17 +9,17 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Stores a fingerprint, not a second copy of a note. Never renders note content on a lockable widget. */
-final class GlanceSlot {
- static final String DIRECT_NOTE="direct_cover_note_under_agenda",DIRECT_NOTICES="direct_cover_notices_under_agenda";
+public final class GlanceSlot {
+ public static final String DIRECT_NOTE="direct_cover_note_under_agenda",DIRECT_NOTICES="direct_cover_notices_under_agenda";
  static final String NOTICE_BUTTON_LABEL="Notification count button";
- static final String MODE="cover_glance_mode",PIN="cover_glance_note",OPEN="cover_glance_open";
+ public static final String MODE="cover_glance_mode",PIN="cover_glance_note",OPEN="cover_glance_open";
  static final int EVENT=0,NOTE=1,CHECKLIST=2,HIDE=3;
  static final String[] LABELS={"Next event","Pinned note","Checklist progress","Hide"};
  private static final Pattern TASKS=Pattern.compile("(?m)^[ \\t]*(?:[-*+] +)?\\[([ xX])\\](?: +|$)");
  private GlanceSlot(){}
  static int mode(SharedPreferences p){return Math.max(EVENT,Math.min(HIDE,p.getInt(MODE,EVENT)));}
  static int mode(Context c){return mode(c.getSharedPreferences("sliver",Context.MODE_PRIVATE));}
- static String hash(String value){
+ public static String hash(String value){
   if(value==null||value.isEmpty())return "";
   try{
    byte[] digest=MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8));
@@ -30,7 +30,7 @@ final class GlanceSlot {
    return out.toString();
   }catch(java.security.NoSuchAlgorithmException missing){return "";}
  }
- static int index(JSONArray notes,String pin){
+ public static int index(JSONArray notes,String pin){
   if(pin==null||!pin.matches("[0-9a-f]{64}"))return -1;
   for(int i=0;i<Math.min(48,notes.length());i++)if(pin.equals(hash(notes.optString(i,""))))return i;
   return -1;

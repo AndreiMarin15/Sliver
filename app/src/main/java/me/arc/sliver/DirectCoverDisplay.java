@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.cover.DirectCoverRoute;
+
 import android.app.ActivityManager;
 import android.app.ActivityOptions;
 import android.content.Context;

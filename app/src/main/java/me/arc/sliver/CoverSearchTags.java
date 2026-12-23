@@ -1,4 +1,7 @@
 package me.arc.sliver;
+
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.ui.SliverPanel;
 import android.app.*;
 import android.content.*;
 import android.text.InputFilter;

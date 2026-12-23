@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.ui.SliverPanel;
+
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.ActivityOptions;

@@ -1,5 +1,9 @@
 package me.arc.sliver;
 
+import me.arc.sliver.calendar.CoverEvent;
+import me.arc.sliver.calendar.CoverEventActions;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.ComponentName;

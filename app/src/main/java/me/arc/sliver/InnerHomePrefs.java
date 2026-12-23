@@ -1,11 +1,14 @@
 package me.arc.sliver;
 
+import me.arc.sliver.favorites.CoverFavoriteActions;
+import me.arc.sliver.favorites.FavoriteRecovery;
+
 import java.util.LinkedHashSet;
 import java.util.Set;
 
 /** Inner layout state is never written to widget or Direct Cover preferences. */
-final class InnerHomePrefs {
- static final String PINS="inner_home_pins",CLOCK="inner_home_clock",NAMES="inner_home_names",
+public final class InnerHomePrefs {
+ public static final String PINS="inner_home_pins",CLOCK="inner_home_clock",NAMES="inner_home_names",
   WALLPAPER="inner_home_wallpaper",SHARED_ICONS="inner_home_shared_icons",
   AGENDA="inner_home_agenda",INLINE="inner_home_inline_alerts",EDITION="inner_home_follow_edition";
  private InnerHomePrefs(){}

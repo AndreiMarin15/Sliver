@@ -1,5 +1,16 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.calendar.CoverEvent;
+import me.arc.sliver.calendar.CoverEventActions;
+import me.arc.sliver.clock.BatteryDisplay;
+import me.arc.sliver.ui.SliverGlyph;
+import me.arc.sliver.ui.SliverMotion;
+import me.arc.sliver.ui.SliverPanel;
+import me.arc.sliver.ui.SliverPress;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.ActivityOptions;

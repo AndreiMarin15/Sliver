@@ -1,8 +1,7 @@
-from pathlib import Path
+from java_source import java_file
 from unittest import TestCase
 
-ROOT = Path(__file__).resolve().parents[2]
-SOURCE = (ROOT / "app/src/main/java/me/arc/sliver/MainActivity.java").read_text()
+SOURCE = java_file("MainActivity.java").read_text()
 
 
 class SettingsPermissions(TestCase):
@@ -17,5 +16,5 @@ class SettingsPermissions(TestCase):
     def test_calendar_denial_does_not_erase_feature_choice(self):
         callback = SOURCE.split("void onRequestPermissionsResult", 1)[1].split("private void coverRoutingCheck", 1)[0]
         self.assertNotIn("setAgenda(", callback)
-        status = (ROOT / "app/src/main/java/me/arc/sliver/WidgetStatus.java").read_text()
+        status = java_file("WidgetStatus.java").read_text()
         self.assertIn("&&ctx.checkSelfPermission(Manifest.permission.READ_CALENDAR)==PackageManager.PERMISSION_GRANTED", status)

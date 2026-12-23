@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.nowbar.WidgetLiveMedia;
+
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -18,7 +20,6 @@ import android.widget.FrameLayout;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import me.arc.sliver.DirectCoverOverlay;
 
 
 public final class SliverInnerHome extends Activity {

@@ -1,5 +1,17 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.appearance.SliverFonts;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.favorites.CoverAllowlist;
+import me.arc.sliver.favorites.CoverAppMatch;
+import me.arc.sliver.favorites.CoverFavoriteActions;
+import me.arc.sliver.icons.AppIconSize;
+import me.arc.sliver.navigation.CoverSearchMath;
+import me.arc.sliver.ui.SliverGlyph;
+import me.arc.sliver.ui.SliverMotion;
+import me.arc.sliver.ui.SliverPanel;
+
 import android.app.Activity;
 import android.app.ActivityOptions;
 import android.content.ComponentName;

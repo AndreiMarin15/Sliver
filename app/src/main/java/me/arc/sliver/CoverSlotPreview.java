@@ -1,5 +1,15 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.CoverGlassBlend;
+import me.arc.sliver.appearance.CoverGlassContent;
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.appearance.SliverFonts;
+import me.arc.sliver.navigation.CoverDockPolicy;
+import me.arc.sliver.nowbar.CoverBottomSlot;
+import me.arc.sliver.nowbar.CoverIdleChoice;
+import me.arc.sliver.ui.SliverGlyph;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.GradientDrawable;

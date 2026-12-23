@@ -1,5 +1,11 @@
 package me.arc.sliver;
 
+import me.arc.sliver.cover.CoverReturnTrace;
+import me.arc.sliver.favorites.CoverAllowlist;
+import me.arc.sliver.favorites.CoverFavoriteActions;
+import me.arc.sliver.favorites.FavoriteRecovery;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.ActivityOptions;

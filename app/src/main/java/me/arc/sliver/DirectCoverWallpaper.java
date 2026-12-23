@@ -1,5 +1,10 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.DirectCoverWallpapers;
+import me.arc.sliver.appearance.ScrubBackdrop;
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.appearance.SliverTheme;
+
 import android.content.ContentResolver;
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -24,13 +29,13 @@ import java.io.IOException;
 import java.lang.ref.WeakReference;
 
 /** App-private, static photo for Direct Cover. Never writes Samsung's wallpaper or widget art. */
-final class DirectCoverWallpaper {
- static final String DIM_ENABLED="direct_cover_photo_dim_enabled";
- static final String SELECTED="direct_cover_wallpaper_source";
- static final String STRENGTH="direct_cover_photo_strength";
+public final class DirectCoverWallpaper {
+ public static final String DIM_ENABLED="direct_cover_photo_dim_enabled";
+ public static final String SELECTED="direct_cover_wallpaper_source";
+ public static final String STRENGTH="direct_cover_photo_strength";
  static final int DEFAULT_STRENGTH=85;
  static final int EDGE=1536;
- static final String SOURCE="sliver-direct-cover.jpg";
+ public static final String SOURCE="sliver-direct-cover.jpg";
  private static int generation;
  private static Bitmap cache,innerCache;
  private static int innerRevision;

@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.nowbar.WidgetLiveMedia;
+
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.BroadcastReceiver;

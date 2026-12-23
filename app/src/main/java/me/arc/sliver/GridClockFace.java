@@ -1,5 +1,10 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.clock.BatteryDisplay;
+import me.arc.sliver.clock.CoverClockStyle;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.Gravity;

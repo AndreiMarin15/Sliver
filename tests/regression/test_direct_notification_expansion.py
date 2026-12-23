@@ -1,7 +1,7 @@
-from pathlib import Path
+from java_source import java_file
 from unittest import TestCase
 
-SOURCE = (Path(__file__).resolve().parents[2] / "app/src/main/java/me/arc/sliver/DirectNotificationPopup.java").read_text()
+SOURCE = java_file("DirectNotificationPopup.java").read_text()
 
 
 class NotificationExpansionIntegration(TestCase):

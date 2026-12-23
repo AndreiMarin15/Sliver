@@ -1,5 +1,18 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.CoverFrost;
+import me.arc.sliver.appearance.CoverPanelOpacity;
+import me.arc.sliver.appearance.CoverPopupEdge;
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.cover.DirectCoverReturn;
+import me.arc.sliver.navigation.GridHomeGesture;
+import me.arc.sliver.settings.SettingsRhythm;
+import me.arc.sliver.settings.SettingsSurface;
+import me.arc.sliver.ui.SliverMotion;
+import me.arc.sliver.ui.SliverPanel;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;

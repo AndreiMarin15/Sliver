@@ -1,5 +1,14 @@
 package me.arc.sliver;
 
+import me.arc.sliver.cover.CoverSuspendGap;
+import me.arc.sliver.cover.DirectCoverCoverage;
+import me.arc.sliver.cover.DirectCoverEnergy;
+import me.arc.sliver.cover.DirectCoverHomePolicy;
+import me.arc.sliver.cover.DirectCoverReturn;
+import me.arc.sliver.cover.DirectCoverUnlock;
+import me.arc.sliver.cover.DirectCoverWake;
+import me.arc.sliver.nowbar.WidgetLiveMedia;
+
 import android.app.*;
 import android.content.*;
 import android.graphics.PixelFormat;
@@ -115,8 +124,8 @@ public final class DirectCoverService extends Service implements DisplayManager.
   @Override public void onReceive(Context c,Intent i){DirectCoverCatalog.invalidate(c);}
  };
  private final AppOpsManager.OnOpChangedListener permission=(op,pkg)->main.post(()->refresh(true));
- static boolean active(){return instance!=null;}
- static boolean mediaCoverVisible(){
+ public static boolean active(){return instance!=null;}
+ public static boolean mediaCoverVisible(){
   DirectCoverService s=instance;
   return s!=null&&s.windowReady()&&DirectCoverDisplay.current(s)!=null;
  }
@@ -125,7 +134,7 @@ public final class DirectCoverService extends Service implements DisplayManager.
   if(s.overlay!=null)s.overlay.reloadWallpaper();
   if(s.parked!=null)s.parkedWallpaperDirty=true;
  }
- static void mediaChanged(){
+ public static void mediaChanged(){
   DirectCoverService s=instance;if(s!=null&&s.overlay!=null)s.main.post(()->{if(s.overlay!=null)s.overlay.updateMedia();});
  }
  static String summary(){return status;}

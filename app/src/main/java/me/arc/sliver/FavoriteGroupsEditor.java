@@ -1,5 +1,12 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.favorites.FavoriteGroups;
+import me.arc.sliver.settings.SettingsRhythm;
+import me.arc.sliver.settings.SettingsSurface;
+import me.arc.sliver.ui.SliverPanel;
+import me.arc.sliver.ui.SliverPress;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;

@@ -1,5 +1,11 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.nowbar.GlancePanelMotion;
+import me.arc.sliver.ui.SliverGlyph;
+import me.arc.sliver.ui.SliverPanel;
+import me.arc.sliver.ui.SliverPress;
+
 import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.ClipData;
@@ -23,7 +29,7 @@ import org.json.JSONException;
 
 /** Local, private notes for things that are quicker to jot down on the cover. */
 public final class QuickCapture extends Activity {
- static final String ENABLED="quick_capture_enabled", NOTES="quick_capture_notes", LIBRARY="saved_notes";
+ public static final String ENABLED="quick_capture_enabled", NOTES="quick_capture_notes", LIBRARY="saved_notes";
  private static final int MAX_NOTES=48, MAX_LENGTH=1200;
  private SharedPreferences prefs;
  private EditText input;

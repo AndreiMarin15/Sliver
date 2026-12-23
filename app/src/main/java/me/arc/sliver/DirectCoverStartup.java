@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.cover.DirectCoverReturn;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;

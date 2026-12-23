@@ -1,3 +1,4 @@
+from java_source import java_file
 from pathlib import Path
 import unittest
 
@@ -33,7 +34,7 @@ class CoverPlayerStrip(unittest.TestCase):
     def test_art_uses_only_matching_local_media_and_is_not_put_in_widgets(self):
         root = Path(__file__).resolve().parents[2]
         overlay = (root / "app/src/main/java/me/arc/sliver/DirectCoverOverlay.java").read_text()
-        source = (root / "app/src/main/java/me/arc/sliver/WidgetLiveMedia.java").read_text()
+        source = java_file("WidgetLiveMedia.java").read_text()
         body = source.split("static Drawable coverArtwork(", 1)[1].split("static MediaController current(", 1)[0]
         self.assertLess(body.index("!coverActive(c)"), body.index("getMetadata()"))
         self.assertIn("current(c,expected)", body)
@@ -62,7 +63,7 @@ class CoverPlayerStrip(unittest.TestCase):
         self.assertIn("LabNotifications.dismissNowNotice(ctx,dismissedLive.notice,null)", overlay)
 
     def test_next_event_is_idle_only_and_hides_while_scrubbing(self):
-        source = (Path(__file__).resolve().parents[2] / "app/src/main/java/me/arc/sliver/DirectCoverOverlay.java").read_text()
+        source = java_file("DirectCoverOverlay.java").read_text()
         self.assertIn("boolean scrubbing=railOwnsTouch||scrubPreview!=null||page!=HOME", source)
         self.assertIn("CoverIdleEvent.inSlot(idleCalendarMode(),!scrubbing&&activityCount==0&&idleEventEligible(idleCalendarEvent,now),activityCount,scrubbing)", source)
         self.assertIn("WidgetStatus.NextEvent next=lowerCalendar?null:event;", source)
@@ -120,7 +121,7 @@ class CoverPlayerStrip(unittest.TestCase):
 
     def test_cover_rediscovers_media_independently_of_widget_and_clears_when_hidden(self):
         root = Path(__file__).resolve().parents[2] / "app/src/main/java/me/arc/sliver"
-        media = (root / "WidgetLiveMedia.java").read_text()
+        media = java_file("WidgetLiveMedia.java").read_text()
         service = (root / "DirectCoverService.java").read_text()
         cover = (root / "DirectCoverOverlay.java").read_text()
         self.assertIn("DirectCoverService.active()&&coverEnabled(c)", media)

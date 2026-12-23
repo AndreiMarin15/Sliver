@@ -1,5 +1,12 @@
 package me.arc.sliver;
 
+import me.arc.sliver.notifications.DirectNoticePolicy;
+import me.arc.sliver.notifications.HandledNotices;
+import me.arc.sliver.notifications.NoticeMessageState;
+import me.arc.sliver.notifications.NowNoticeTarget;
+import me.arc.sliver.nowbar.WidgetLiveMedia;
+import me.arc.sliver.nowbar.WidgetMediaNotice;
+
 import android.app.KeyguardManager;
 import android.app.NotificationManager;
 import android.content.ComponentName;
@@ -25,11 +32,11 @@ public final class LabNotifications extends NotificationListenerService {
   if(NoticeMessageState.alreadyReplied(n.getNotification()))return false;
   return !handled.hidden(n.getKey(),NoticeMessageState.revision(n));
  }
- static void reconcile(){
+ public static void reconcile(){
   if(live==null)return;
   clearBatch();WidgetNoticeIndex.reconcile();changed();
  }
- static void acknowledge(StatusBarNotification n){
+ public static void acknowledge(StatusBarNotification n){
   if(n==null)return;
   handled.remember(n.getKey(),NoticeMessageState.revision(n));
   changed();WidgetNoticeIndex.updated(n,true);
@@ -60,15 +67,15 @@ public final class LabNotifications extends NotificationListenerService {
  @Override public void onListenerDisconnected(){if(live==this){live=null;WidgetNoticeIndex.stop();WidgetLiveMedia.stop();changed();SmartGlance.request(this);}}
  @Override public boolean onUnbind(Intent intent){if(live==this){live=null;WidgetNoticeIndex.stop();WidgetLiveMedia.stop();changed();SmartGlance.request(this);}return super.onUnbind(intent);}
  @Override public void onDestroy(){if(live==this){live=null;WidgetNoticeIndex.stop();WidgetLiveMedia.stop();changed();SmartGlance.request(this);}super.onDestroy();}
- static boolean granted(Context c){
+ public static boolean granted(Context c){
   NotificationManager n=c.getSystemService(NotificationManager.class);
   return n!=null&&n.isNotificationListenerAccessGranted(new ComponentName(c,LabNotifications.class));
  }
- static boolean unlocked(Context c){
+ public static boolean unlocked(Context c){
   KeyguardManager k=c.getSystemService(KeyguardManager.class);
   return k!=null&&!k.isDeviceLocked()&&!k.isKeyguardLocked();
  }
- static StatusBarNotification fresh(Context c,StatusBarNotification displayed){
+ public static StatusBarNotification fresh(Context c,StatusBarNotification displayed){
   LabNotifications current=live;
   if(displayed==null||!unlocked(c)||!granted(c)||current==null)return null;
   try{
@@ -79,7 +86,7 @@ public final class LabNotifications extends NotificationListenerService {
   }catch(RuntimeException ignored){}
   return null;
  }
- static boolean dismiss(Context c,StatusBarNotification n){
+ public static boolean dismiss(Context c,StatusBarNotification n){
   LabNotifications listener=live;
   if(listener==null||n==null||!unlocked(c)||!granted(c))return false;
   try{
@@ -102,7 +109,7 @@ public final class LabNotifications extends NotificationListenerService {
   }catch(RuntimeException ignored){reconcile();return false;}
  }
  /** Clear only the displayed card's exact, current notification. No app action is sent. */
- static boolean dismissNowNotice(Context c,NowNoticeTarget shown,android.media.session.MediaSession.Token token){
+ public static boolean dismissNowNotice(Context c,NowNoticeTarget shown,android.media.session.MediaSession.Token token){
   LabNotifications listener=live;
   if(listener==null||shown==null||!unlocked(c)||!granted(c))return false;
   try{
@@ -190,7 +197,7 @@ public final class LabNotifications extends NotificationListenerService {
    return entries.toArray(EMPTY);
   }catch(RuntimeException ignored){return null;}
  }
- static StatusBarNotification[] snapshot(Context c){
+ public static StatusBarNotification[] snapshot(Context c){
   if(!unlocked(c)||!granted(c)||live==null){clearBatch();return EMPTY;}
   if(batch!=null)return batch.clone();
   StatusBarNotification[] result=readVisible(c);

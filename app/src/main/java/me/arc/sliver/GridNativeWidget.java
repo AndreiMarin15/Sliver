@@ -1,5 +1,11 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.ScrubPalette;
+import me.arc.sliver.appearance.SliverFonts;
+import me.arc.sliver.navigation.CoverGridPolicy;
+import me.arc.sliver.nowbar.WidgetLiveMedia;
+import me.arc.sliver.ui.SliverPress;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;

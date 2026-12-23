@@ -1,5 +1,13 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.PopupStyle;
+import me.arc.sliver.appearance.SliverTheme;
+import me.arc.sliver.clock.BatteryDisplay;
+import me.arc.sliver.nowbar.DndGlance;
+import me.arc.sliver.nowbar.GlancePanelMotion;
+import me.arc.sliver.ui.SliverPanel;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;

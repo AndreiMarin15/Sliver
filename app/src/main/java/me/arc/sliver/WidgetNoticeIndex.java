@@ -1,5 +1,8 @@
 package me.arc.sliver;
 
+import me.arc.sliver.cover.PreviewWakeChecks;
+import me.arc.sliver.nowbar.WidgetMediaNotice;
+
 import android.app.Notification;
 import android.content.Context;
 import android.content.BroadcastReceiver;

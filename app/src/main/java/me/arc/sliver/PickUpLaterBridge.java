@@ -1,5 +1,11 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.SliverFonts;
+import me.arc.sliver.nowbar.QueueExpansion;
+import me.arc.sliver.ui.CoverHaptics;
+import me.arc.sliver.ui.SliverGlyph;
+import me.arc.sliver.ui.SliverPress;
+
 import android.content.Context;
 import android.content.Intent;
 import android.database.ContentObserver;
@@ -18,7 +24,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /** Opt-in idle card. Only observes the companion's latest item while this slot can appear. */
-final class PickUpLaterBridge {
+public final class PickUpLaterBridge {
  static final int CHOICE=5;
  static final String PKG="me.arc.pickuplater";
  static final Uri URI=Uri.parse("content://me.arc.pickuplater.sliver/latest");
@@ -27,7 +33,7 @@ final class PickUpLaterBridge {
   Thread t=new Thread(r,"Sliver-Queue");t.setDaemon(true);return t;
  });
  private static final WeakHashMap<DirectCoverOverlay,Watch> WATCH=new WeakHashMap<>();
- static String[] idleLabels(){return new String[]{"Next event","Pocket list / note","Battery","Pocket Pixel","Blank","Pick Up Later"};}
+ public static String[] idleLabels(){return new String[]{"Next event","Pocket list / note","Battery","Pocket Pixel","Blank","Pick Up Later"};}
  static String[] idleSummaries(){return new String[]{"Today or tomorrow","A pinned note or the next checklist item","Charge percentage and status","A tiny companion that reacts to taps","Nothing until an activity starts","Swipe to your queue, even when empty"};}
  static int[] idleIcons(){return new int[]{SliverGlyph.CALENDAR,SliverGlyph.NOTES,SliverGlyph.APPS,SliverGlyph.STAR,SliverGlyph.HIDE,SliverGlyph.NOTES};}
  static void watch(DirectCoverOverlay host,Context context,int choice,boolean canShow,int activities){

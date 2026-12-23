@@ -1,5 +1,7 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.WallpaperHalo;
+
 import java.util.Arrays;
 import java.util.List;
 

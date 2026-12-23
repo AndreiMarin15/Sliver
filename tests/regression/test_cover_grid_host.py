@@ -1,11 +1,10 @@
-from pathlib import Path
+from java_source import java_file
 import unittest
 
-SRC = Path(__file__).resolve().parents[2] / "app/src/main/java/me/arc/sliver"
 
 class CoverGridHostTest(unittest.TestCase):
     def test_grid_is_opt_in_and_uses_existing_cover_window(self):
-        overlay = (SRC / "DirectCoverOverlay.java").read_text()
+        overlay = java_file("DirectCoverOverlay.java").read_text()
         self.assertIn("prefs.getBoolean(CoverGridPolicy.ENABLED,false)", overlay)
         self.assertIn("!safeStart&&!closed&&page==HOME&&!searching&&folder<0", overlay)
         self.assertIn("gridHome.setHomeVisible(show)", overlay)
@@ -13,7 +12,7 @@ class CoverGridHostTest(unittest.TestCase):
         self.assertIn("if(e!=null)go(e);", overlay)
 
     def test_host_never_uses_a_timer_and_stops_when_hidden(self):
-        grid = (SRC / "DirectCoverGrid.java").read_text()
+        grid = java_file("DirectCoverGrid.java").read_text()
         host = grid.split("private void refreshWidgets(){", 1)[1]
         self.assertNotIn("postDelayed", host)
         self.assertIn("if(!active||drawering||!isAttachedToWindow())return", grid)
@@ -26,8 +25,8 @@ class CoverGridHostTest(unittest.TestCase):
         self.assertIn("host.stopListening()", grid)
 
     def test_grid_keeps_appearance_and_guards_remote_widget_touch(self):
-        grid = (SRC / "DirectCoverGrid.java").read_text()
-        overlay = (SRC / "DirectCoverOverlay.java").read_text()
+        grid = java_file("DirectCoverGrid.java").read_text()
+        overlay = java_file("DirectCoverOverlay.java").read_text()
         self.assertIn("AppIconSize.initial(appearance)", grid)
         self.assertIn('appearance.getBoolean("direct_cover_favorite_names"', grid)
         self.assertIn("SliverFonts.apply", grid)
@@ -36,7 +35,7 @@ class CoverGridHostTest(unittest.TestCase):
         self.assertIn("cancel.setAction(android.view.MotionEvent.ACTION_CANCEL)", grid)
 
     def test_binding_uses_android_consent_and_owns_only_its_ids(self):
-        settings = (SRC / "CoverGridWidgetSettings.java").read_text()
+        settings = java_file("CoverGridWidgetSettings.java").read_text()
         self.assertIn("bindAppWidgetIdIfAllowed", settings)
         self.assertIn("AppWidgetManager.ACTION_APPWIDGET_BIND", settings)
         self.assertIn("startAppWidgetConfigureActivityForResult", settings)
@@ -45,11 +44,11 @@ class CoverGridHostTest(unittest.TestCase):
         self.assertNotIn("deleteHost()", settings)
 
     def test_grid_shares_clock_and_camera_safe_now_bar(self):
-        overlay = (SRC / "DirectCoverOverlay.java").read_text()
-        grid = (SRC / "DirectCoverGrid.java").read_text()
-        slot = (SRC / "CoverBottomSlot.java").read_text()
-        clock = (SRC / "GridClockFace.java").read_text()
-        widget = (SRC / "GridNativeWidget.java").read_text()
+        overlay = java_file("DirectCoverOverlay.java").read_text()
+        grid = java_file("DirectCoverGrid.java").read_text()
+        slot = java_file("CoverBottomSlot.java").read_text()
+        clock = java_file("GridClockFace.java").read_text()
+        widget = java_file("GridNativeWidget.java").read_text()
         self.assertNotIn("CoverGridPolicy.ENABLED", slot)
         self.assertIn("addView(gridHome,indexOfChild(inlinePlayer()?rail:media)", overlay)
         self.assertIn("(!gridShowing()||gridHome.bottomSlotVisible())", overlay)

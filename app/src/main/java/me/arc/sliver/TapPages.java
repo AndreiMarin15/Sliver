@@ -1,9 +1,12 @@
 package me.arc.sliver;
 
+import me.arc.sliver.navigation.CoverCards;
+import me.arc.sliver.navigation.NavigationChoices;
+
 import android.content.SharedPreferences;
 
-final class TapPages {
- static final String ENABLED="widget_cover_tap_pages";
+public final class TapPages {
+ public static final String ENABLED="widget_cover_tap_pages";
  static final String ACTION="tap_page";
  static final int MODE=4;
  static final String OPEN_PICKER="tap_open_picker", CLOSE_PICKER="tap_close_picker";

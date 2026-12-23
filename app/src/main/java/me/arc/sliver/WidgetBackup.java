@@ -1,5 +1,10 @@
 package me.arc.sliver;
 
+import me.arc.sliver.appearance.ScrubBackdrop;
+import me.arc.sliver.appearance.WidgetWallpaper;
+import me.arc.sliver.backup.BackupArchive;
+import me.arc.sliver.settings.FirstRunGate;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;

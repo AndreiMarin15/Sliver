@@ -1,8 +1,7 @@
-from pathlib import Path
+from java_source import java_file
 import unittest
-ROOT=Path(__file__).resolve().parents[2]/"app/src/main/java/me/arc/sliver"
 def java(n):
-    return (ROOT/(n+".java")).read_text()
+    return java_file((n+".java")).read_text()
 class CoverCaptureAndGlass(unittest.TestCase):
     def test_home_reattach_cannot_inherit_secure_popup_flag(self):
         service=java("DirectCoverService")

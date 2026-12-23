@@ -1,5 +1,8 @@
 package me.arc.sliver;
 
+import me.arc.sliver.widget.WidgetRefreshPolicy;
+import me.arc.sliver.widget.WidgetStatus;
+
 import android.app.job.JobInfo;
 import android.app.job.JobParameters;
 import android.app.job.JobScheduler;

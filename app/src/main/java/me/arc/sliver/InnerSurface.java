@@ -13,10 +13,10 @@ import java.util.Map;
 import java.util.Set;
 
 
-final class InnerSurface extends ContextWrapper {
+public final class InnerSurface extends ContextWrapper {
     static final String EXTRA = "me.arc.sliver.INNER_SURFACE";
     static final String PREFIX = "inner_surface.";
-    static final int WIDGET_HOST = 5822;
+    public static final int WIDGET_HOST = 5822;
     private final Profile profile;
 
     InnerSurface(Context context) {
@@ -24,7 +24,7 @@ final class InnerSurface extends ContextWrapper {
         this.profile = new Profile(context.getSharedPreferences("sliver", 0));
     }
 
-    static boolean is(Context context) {
+    public static boolean is(Context context) {
         if (context instanceof InnerSurface) {
             return true;
         }
@@ -46,7 +46,7 @@ final class InnerSurface extends ContextWrapper {
         return defaultDisplay != null && defaultDisplay.getDisplayId() == 0;
     }
 
-    static boolean live(Context context) {
+    public static boolean live(Context context) {
         if (is(context)) {
             if (main(context) && LabNotifications.unlocked(context)) {
                 return true;

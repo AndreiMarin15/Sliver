@@ -30,6 +30,13 @@ final class BackupArchiveTest {
   settings.put(DirectCoverWallpaper.STRENGTH,71);
   settings.put(DirectCoverWallpaper.DIM_ENABLED,true);
   settings.put("direct_cover_favorite_names",false);
+  settings.put("inner_home_hide_status_bar",true);
+  settings.put("direct_cover_widget_grid",true);
+  settings.put("direct_cover_now_bar_playback",false);
+  settings.put("direct_cover_bottom_slot",0);
+  settings.put("direct_cover_idle_card",1);
+  settings.put("direct_cover_idle_stack",35);
+  settings.put("direct_cover_idle_stack_last",1);
   settings.put(CoverDockPolicy.SLOTS,"search,notifications");
   settings.put(CoverPanelOpacity.KEY,42);
   Map<String,byte[]> assets=new LinkedHashMap<>();
@@ -62,6 +69,8 @@ final class BackupArchiveTest {
   invalid(zip("schema=1\napplication=me.arc.sliver","unknown-image.png"));
   invalid(zip("schema=1\napplication=me.arc.sliver","scrub-bg.jpg"));
   check(BackupArchive.read(new ByteArrayInputStream(zip("schema=1\napplication=me.arc.sliver",null))).prefs.isEmpty(),"Default settings");
+  BackupArchive.Data old=BackupArchive.read(new ByteArrayInputStream(zip("schema=1\napplication=me.arc.sliver\ninner_home_hide_status_bar=true\ndirect_cover_widget_grid=true\ndirect_cover_now_bar_playback=false\ndirect_cover_bottom_slot=0\ndirect_cover_idle_card=1",null)));
+  check(old.prefs.size()==5,"Previously signed 6.45 settings still restore");
   System.out.println("Backup archive round trip and invalid file tests passed.");
  }
  private static void check(boolean value,String message){if(!value)throw new AssertionError(message);}

@@ -27,13 +27,23 @@ java -jar "$ecj" -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$platfo
 (cd "$work/dex" && zip -q -0 ../base.apk classes*.dex)
 "$bt/zipalign" -p -f 4 "$work/base.apk" "$work/aligned.apk"
 
-# This key is only for local testing. It is not used for release APKs.
+# Local debug builds use a disposable key. For the private release, supply
+# the existing key and matching alias/password file explicitly. Never commit
+# the key or its credentials, and never sign a release with a generated debug key.
 key="${SLIVER_SIGNING_KEY:-$out/signing/debug.p12}"
-if [[ -n "${SLIVER_SIGNING_KEY:-}" ]]; then test -f "$key"; fi
-if [[ ! -f "$key" ]]; then
-    (umask 077 && keytool -genkeypair -storetype PKCS12 -keystore "$key" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Sliver Local Debug' >/dev/null)
+alias="${SLIVER_SIGNING_ALIAS:-androiddebugkey}"
+if [[ -n "${SLIVER_SIGNING_KEY:-}" ]]; then
+    test -f "$key"
+    : "${SLIVER_SIGNING_PASSWORD_FILE:?Specify the existing private key password file}"
+    test -f "$SLIVER_SIGNING_PASSWORD_FILE"
+    password="file:$SLIVER_SIGNING_PASSWORD_FILE"
+else
+    password="pass:android"
+    if [[ ! -f "$key" ]]; then
+        (umask 077 && keytool -genkeypair -storetype PKCS12 -keystore "$key" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Sliver Local Debug' >/dev/null)
+    fi
 fi
-"$bt/apksigner" sign --ks "$key" --ks-pass pass:android --ks-key-alias androiddebugkey --out "$out/Sliver-6.45-reconciled.apk" "$work/aligned.apk"
-"$bt/apksigner" verify --verbose "$out/Sliver-6.45-reconciled.apk"
-"$bt/zipalign" -c -p 4 "$out/Sliver-6.45-reconciled.apk"
-echo "Built $out/Sliver-6.45-reconciled.apk"
+"$bt/apksigner" sign --ks "$key" --ks-pass "$password" --key-pass "$password" --ks-key-alias "$alias" --out "$out/Sliver-6.46.apk" "$work/aligned.apk"
+"$bt/apksigner" verify --verbose --print-certs "$out/Sliver-6.46.apk"
+"$bt/zipalign" -c -p 4 "$out/Sliver-6.46.apk"
+echo "Built $out/Sliver-6.46.apk"

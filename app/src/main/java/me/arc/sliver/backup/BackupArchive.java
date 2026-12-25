@@ -24,7 +24,11 @@ public final class BackupArchive {
  private static final LinkedHashMap<String,Character> keys=new LinkedHashMap<>();
  static {
   allow('i',SliverFonts.PREF,CoverPanelOpacity.KEY,GridHomeGesture.UP,GridHomeGesture.DOWN,DirectCoverWallpaper.SELECTED,DirectCoverWallpaper.STRENGTH);
-  allow('b',DirectCoverWallpaper.DIM_ENABLED,"direct_cover_favorite_names");
+  allow('b',DirectCoverWallpaper.DIM_ENABLED,"direct_cover_favorite_names",
+   "inner_home_hide_status_bar","direct_cover_widget_grid","direct_cover_now_bar_playback");
+  // 6.45 signed builds also exported these cover choices. Accept them when
+  // migrating an old backup, and retain the new multi-card selection going forward.
+  allow('i',"direct_cover_bottom_slot","direct_cover_idle_card","direct_cover_idle_stack","direct_cover_idle_stack_last");
   allow('s',"cover_search_tags","sliver_cover_profiles","pins","saved_sliver_themes","sliver_icon_pack","quick_capture_notes","cover_glance_note");
   allow('s',"cover_favorite_groups_data",CoverAppNames.KEY,CoverDockPolicy.SLOTS,InnerHomePrefs.PINS,CoverGridPolicy.PIN_ORDER);
   allow('b',"cover_favorite_groups_enabled",CoverDockPolicy.KEY,CoverAllowlist.DIRECT_ALL,GlanceSlot.DIRECT_NOTE,GlanceSlot.DIRECT_NOTICES,InnerHomePrefs.CLOCK,InnerHomePrefs.NAMES,InnerHomePrefs.WALLPAPER,InnerHomePrefs.SHARED_ICONS,InnerHomePrefs.AGENDA,InnerHomePrefs.INLINE,InnerHomePrefs.EDITION);

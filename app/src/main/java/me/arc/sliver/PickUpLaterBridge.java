@@ -34,7 +34,7 @@ public final class PickUpLaterBridge {
  });
  private static final WeakHashMap<DirectCoverOverlay,Watch> WATCH=new WeakHashMap<>();
  public static String[] idleLabels(){return new String[]{"Next event","Pocket list / note","Battery","Pocket Pixel","Blank","Pick Up Later"};}
- static String[] idleSummaries(){return new String[]{"Today or tomorrow","A pinned note or the next checklist item","Charge percentage and status","A tiny companion that reacts to taps","Nothing until an activity starts","Swipe to your queue, even when empty"};}
+ static String[] idleSummaries(){return new String[]{"Today or tomorrow","Expand note and checklist actions","Charge percentage and status","A tiny companion that reacts to taps","Nothing until an activity starts","Swipe to your queue, even when empty"};}
  static int[] idleIcons(){return new int[]{SliverGlyph.CALENDAR,SliverGlyph.NOTES,SliverGlyph.APPS,SliverGlyph.STAR,SliverGlyph.HIDE,SliverGlyph.NOTES};}
  static void watch(DirectCoverOverlay host,Context context,int choice,boolean canShow,int activities){
   if(choice!=CHOICE||!canShow||activities!=0){

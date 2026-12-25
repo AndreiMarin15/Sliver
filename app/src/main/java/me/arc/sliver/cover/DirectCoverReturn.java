@@ -79,7 +79,9 @@ public final class DirectCoverReturn {
   lastWall=end;
   if(end<from)return false;
   try{
-   UsageEvents events=usage.queryEvents(from,end);
+   UsageEvents events=Build.VERSION.SDK_INT>=35
+    ?usage.queryEvents(new UsageEventsQuery.Builder(from,end).setEventTypes(UsageEvents.Event.ACTIVITY_RESUMED).build())
+    :usage.queryEvents(from,end);
    if(events==null)return false;
    UsageEvents.Event e=new UsageEvents.Event();
    long latest=from;

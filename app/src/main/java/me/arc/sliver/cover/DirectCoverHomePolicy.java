@@ -15,7 +15,7 @@ public final class DirectCoverHomePolicy {
  }
  // The first cover Home resume can belong to Samsung's transition into Overview.
  static long usageStart(long startWall,boolean overview){return startWall+(overview?350:0);}
- public static long homeDelay(boolean overview){return overview?300:120;}
+ public static long homeDelay(boolean overview){return overview?220:60;}
  static boolean isOverviewActivity(String name){
   if(name==null)return false;
   String n=name.substring(name.lastIndexOf('.')+1).toLowerCase(Locale.ROOT);

@@ -137,7 +137,7 @@ public final class CoverShortcutsSettings extends Activity {
     idleRows.addView(row,new LinearLayout.LayoutParams(-1,-2));
    }
    if(selected==CoverIdleChoice.POCKET)nowOptions.addView(ui.text(
-    "Pin a note to Glance from Quick Capture. Use [ ] for checklist items.",12,ui.muted));
+    "Tap Pocket List to expand actions, even with no pinned note. Choose or edit a note, or finish the next checklist item.",12,ui.muted));
    android.widget.Switch actions=new android.widget.Switch(this);
    actions.setText("Meeting and directions buttons");actions.setTextColor(ui.ink);actions.setMinHeight(ui.dp(48));
    actions.setChecked(prefs.getBoolean(CoverEventActions.PREF,true));

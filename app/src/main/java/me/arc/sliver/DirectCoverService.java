@@ -116,8 +116,9 @@ public final class DirectCoverService extends Service implements DisplayManager.
     lastReturn="Yielded to system Recents";park();watchReturn();return;
    }
    if(!DirectCoverHomePolicy.acceptHomeSignal(eligible,appHandoff,reason))return;
-   main.removeCallbacks(restoreFromHomeSignal);
-   main.postDelayed(restoreFromHomeSignal,DirectCoverHomePolicy.homeDelay(overviewHandoff));
+   // Duplicate Home broadcasts cannot keep pushing the first restore later.
+   if(!main.hasCallbacks(restoreFromHomeSignal))
+    main.postDelayed(restoreFromHomeSignal,DirectCoverHomePolicy.homeDelay(overviewHandoff));
   }
  };
  private final BroadcastReceiver catalogChanges=new BroadcastReceiver(){
@@ -460,7 +461,7 @@ public final class DirectCoverService extends Service implements DisplayManager.
  private void watchReturn(){
   if(!DirectCoverReturn.granted(this)||returnWatch!=null)return;
   returnWatch=new DirectCoverReturn(this,launchWall,overviewHandoff);
-  main.postDelayed(checkReturn,380);
+  main.postDelayed(checkReturn,DirectCoverEnergy.FIRST_RETURN_CHECK_MS);
  }
  private void restoreHome(String via){
   lastReturn=via;opening=false;clearHandoff();refresh(true);

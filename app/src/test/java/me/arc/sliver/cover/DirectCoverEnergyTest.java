@@ -7,8 +7,8 @@ public final class DirectCoverEnergyTest {
      !DirectCoverEnergy.observeNoticeChanges(false,true))throw new AssertionError("Only observe when a cover feature needs updates");
   if(DirectCoverEnergy.glanceForNotification(false)||!DirectCoverEnergy.glanceForNotification(true))
    throw new AssertionError("only Live Updates need glance work on an unrelated notification");
-  if(DirectCoverEnergy.fallbackHomeDelay(0)!=950||DirectCoverEnergy.fallbackHomeDelay(9999)!=950||
-     DirectCoverEnergy.fallbackHomeDelay(10000)!=1800||DirectCoverEnergy.fallbackHomeDelay(60000)!=2400)
+  if(DirectCoverEnergy.FIRST_RETURN_CHECK_MS!=280||DirectCoverEnergy.fallbackHomeDelay(0)!=300||DirectCoverEnergy.fallbackHomeDelay(9999)!=300||
+     DirectCoverEnergy.fallbackHomeDelay(10000)!=450||DirectCoverEnergy.fallbackHomeDelay(60000)!=650)
    throw new AssertionError("keep initial return fast and back off later");
   if(DirectCoverEnergy.agendaDelay(10_000,0)!=-1||DirectCoverEnergy.agendaDelay(10_000,20_000)!=10_250||
      DirectCoverEnergy.agendaDelay(10_000,9_000)!=300)

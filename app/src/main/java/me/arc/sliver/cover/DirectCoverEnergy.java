@@ -5,10 +5,13 @@ public final class DirectCoverEnergy {
  public static boolean displaySignal(int id){return id==0||id==1;}
  public static boolean observeNoticeChanges(boolean notices,boolean liveCards){return notices||liveCards;}
  public static boolean glanceForNotification(boolean liveCards){return liveCards;}
+ public static final long FIRST_RETURN_CHECK_MS=280;
  public static long fallbackHomeDelay(long handoffAgeMs){
-  if(handoffAgeMs<10_000)return 950;
-  if(handoffAgeMs<60_000)return 1_800;
-  return 2_400;
+  // Only queried during an eligible, awake cover app handoff.
+  // Avoid seconds of jitter when Samsung does not broadcast a Home signal.
+  if(handoffAgeMs<10_000)return 300;
+  if(handoffAgeMs<60_000)return 450;
+  return 650;
  }
  // Wake the visible agenda only at its actual next-event boundary. Zero means no event.
  public static long agendaDelay(long wall,long begins){

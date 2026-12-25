@@ -34,6 +34,7 @@ import me.arc.sliver.navigation.WidgetViewport;
 import me.arc.sliver.notifications.NoticeAnchor;
 import me.arc.sliver.nowbar.CoverBottomSlot;
 import me.arc.sliver.nowbar.CoverIdleChoice;
+import me.arc.sliver.nowbar.PocketListCard;
 import me.arc.sliver.nowbar.CoverNowBar;
 import me.arc.sliver.nowbar.CoverPlaybackPriority;
 import me.arc.sliver.nowbar.WidgetLiveMedia;
@@ -144,6 +145,8 @@ final class DirectCoverOverlay extends FrameLayout {
  private TextView activityCard,eventTitle,eventTime,eventDetail,eventCalendar,eventJoin,eventMap;
  private LinearLayout eventCard,eventActionsRow,idleExtra;
  private TextView extraTitle,extraDetail,extraDone;
+ private PocketListCard pocketCard;
+ private boolean pocketExpanded;
  private CoverPocketPixel pocketPixel;
  private int pixelPose,extraMode=CoverIdleChoice.BLANK;
  private String cachedPocketPin,cachedPocketNotes;
@@ -1335,7 +1338,7 @@ final class DirectCoverOverlay extends FrameLayout {
  }
  @Override protected void onDetachedFromWindow(){
   PickUpLaterBridge.detach(this);IdleStackSupport.detach(this);
-  connected=false;resetEventResize();cachedPocketPin=cachedPocketNotes=null;cachedPocket=null;watchIdleBattery(false);shownMedia=null;bottomPlayers=Collections.emptyList();bottomActivities=Collections.emptyList();bottomCard=0;selectedBottomKey=null;media.animate().cancel();mediaDismissing=false;media.setAlpha(1);media.setScaleX(1);media.setScaleY(1);media.setTranslationX(0);media.setTranslationY(0);playerCard.removeAllViews();if(activityCard!=null)activityCard.setText("");idleCalendarEvent=null;collapseIdleEvent();if(eventTitle!=null){eventTitle.setText("");eventTime.setText("");eventDetail.setText("");}syncPlayerPlacement();++glanceGeneration;main.removeCallbacks(refreshAgenda);main.removeCallbacks(agendaBoundary);
+  connected=false;hidePocketActions();resetEventResize();cachedPocketPin=cachedPocketNotes=null;cachedPocket=null;watchIdleBattery(false);shownMedia=null;bottomPlayers=Collections.emptyList();bottomActivities=Collections.emptyList();bottomCard=0;selectedBottomKey=null;media.animate().cancel();mediaDismissing=false;media.setAlpha(1);media.setScaleX(1);media.setScaleY(1);media.setTranslationX(0);media.setTranslationY(0);playerCard.removeAllViews();if(activityCard!=null)activityCard.setText("");idleCalendarEvent=null;collapseIdleEvent();if(eventTitle!=null){eventTitle.setText("");eventTime.setText("");eventDetail.setText("");}syncPlayerPlacement();++glanceGeneration;main.removeCallbacks(refreshAgenda);main.removeCallbacks(agendaBoundary);
   main.removeCallbacks(noticeSettingsChanged);main.removeCallbacks(refreshLiveCards);syncNoticeObserver();
   if(agendaObserving){
    try{ctx.getContentResolver().unregisterContentObserver(agendaObserver);}catch(RuntimeException ignored){}
@@ -1419,6 +1422,8 @@ final class DirectCoverOverlay extends FrameLayout {
    CoverIdleEvent.show(now,item.begin,item.allDay,java.time.ZoneId.systemDefault());
  }
  private int nowBarHeight(){
+  int pocketHeight=pocketCard==null?0:pocketCard.expandedHeight();
+  if(pocketHeight>0)return pocketHeight;
   int queueHeight=PickUpLaterBridge.expandedHeight(idleExtra);
   if(queueHeight>0)return queueHeight;
   if(!eventExpanded||eventCard==null||eventCard.getVisibility()!=VISIBLE)return dp(CoverNowBar.HEIGHT_DP);
@@ -1739,8 +1744,41 @@ final class DirectCoverOverlay extends FrameLayout {
   }
   return cachedPocket;
  }
+ private boolean pocketEligible(){
+  return connected&&!closed&&LabNotifications.unlocked(ctx)&&bottomCount()==0&&
+    IdleStackSupport.visible(this,prefs)==CoverIdleChoice.POCKET&&idleExtra!=null&&idleExtra.isShown();
+ }
+ private void togglePocketActions(){
+  if(!pocketEligible())return;
+  int previous=media.getHeight();pocketExpanded=!pocketExpanded;
+  syncPlayerPlacement();animateEventResize(previous);CoverHaptics.tick(idleExtra);
+ }
+ private void hidePocketActions(){
+  pocketExpanded=false;if(pocketCard!=null)pocketCard.hide();
+ }
+ private void openPocket(boolean choose){
+  if(!pocketEligible())return;
+  boolean pinned=pocketPreview()!=null;
+  Intent target=panelIntent(QuickCapture.class).putExtra(QuickCapture.LIBRARY,choose);
+  if(!choose&&pinned)target.putExtra(GlanceSlot.OPEN,true);
+  actions.open(target,null);
+ }
+ private void completePocket(){
+  if(!pocketEligible())return;
+  CoverIdleChoice.Pocket note=pocketPreview();String pin=prefs.getString(GlanceSlot.PIN,"");
+  if(note!=null&&note.mark>=0&&CoverIdleChoice.completePinned(prefs,pin,note.mark)){
+   GlanceSlot.edited(ctx);CoverHaptics.confirm(idleExtra);syncPlayerPlacement();updateDockBounds();
+  }
+ }
  private void syncExtraCopy(int choice,CoverIdleChoice.Pocket note){
   initIdleExtra();idleExtra.setVisibility(VISIBLE);
+  if(choice==CoverIdleChoice.POCKET){
+   extraMode=choice;pocketPixel.setVisibility(GONE);
+   if(pocketCard==null)pocketCard=new PocketListCard(idleExtra,extraTitle,extraDetail,extraDone,
+    this::togglePocketActions,()->openPocket(false),()->openPocket(true),this::completePocket);
+   pocketCard.bind(note,pocketExpanded);return;
+  }
+  hidePocketActions();
   if(choice==CoverIdleChoice.PICK_UP_LATER){
    extraMode=choice;pocketPixel.setVisibility(GONE);
    PickUpLaterBridge.bind(this,idleExtra,extraTitle,extraDetail,extraDone);return;
@@ -1749,37 +1787,18 @@ final class DirectCoverOverlay extends FrameLayout {
    extraMode=choice;
    idleExtra.setOnClickListener(choice==CoverIdleChoice.PIXEL?SliverPress.guarded(v->{
     pixelPose=(pixelPose+1)&3;pocketPixel.pose(pixelPose);syncExtraCopy(CoverIdleChoice.PIXEL,null);CoverHaptics.tick(pocketPixel);
-   }):choice==CoverIdleChoice.POCKET?SliverPress.guarded(v->{
-    if(!connected||closed||!LabNotifications.unlocked(ctx)||bottomCount()!=0||IdleStackSupport.active(prefs)!=CoverIdleChoice.POCKET)return;
-    actions.open(panelIntent(QuickCapture.class).putExtra(QuickCapture.LIBRARY,true).putExtra(GlanceSlot.OPEN,true),null);
    }):null);
-   idleExtra.setClickable(choice==CoverIdleChoice.PIXEL||choice==CoverIdleChoice.POCKET);
+   idleExtra.setClickable(choice==CoverIdleChoice.PIXEL);
   }
   String title,detail;
   pocketPixel.setVisibility(choice==CoverIdleChoice.PIXEL?VISIBLE:GONE);
-  boolean done=choice==CoverIdleChoice.POCKET&&note!=null&&note.mark>=0;
-  extraDone.setVisibility(done?VISIBLE:GONE);
+  extraDone.setVisibility(GONE);
   if(choice==CoverIdleChoice.PIXEL){
    title="Pocket Pixel";detail=new String[]{"Hi there","Wink!","Sparkle ✦","Ooh!"}[pixelPose];pocketPixel.pose(pixelPose);
-  }else if(choice==CoverIdleChoice.BATTERY){
+  }else{
    BatteryDisplay battery=coverIdleBattery;
    title=battery==null?"Battery":battery.text(true);
    detail=battery!=null&&battery.isLow()?"Low battery":"Cover battery";
-  }else{
-   title=note==null?"Pocket list":note.line;detail=note==null?"Pin a Quick Capture note":note.status;
-   if(done){
-    String pin=prefs.getString(GlanceSlot.PIN,"");int mark=note.mark;
-    // Rebind without replacing the tap gate for an unchanged item.
-    String identity=pin+":"+mark;
-    if(!identity.equals(extraDone.getTag())){
-     extraDone.setTag(identity);SliverPress.control(extraDone,true,v->{
-      if(connected&&!closed&&LabNotifications.unlocked(ctx)&&bottomCount()==0&&
-         IdleStackSupport.visible(this,prefs)==CoverIdleChoice.POCKET&&CoverIdleChoice.completePinned(prefs,pin,mark)){
-       GlanceSlot.edited(ctx);CoverHaptics.confirm(extraDone);syncPlayerPlacement();updateDockBounds();
-      }
-     });
-    }
-   }
   }
   if(!TextUtils.equals(extraTitle.getText(),title))extraTitle.setText(title);
   if(!TextUtils.equals(extraDetail.getText(),detail))extraDetail.setText(detail);
@@ -1802,6 +1821,7 @@ final class DirectCoverOverlay extends FrameLayout {
   PickUpLaterBridge.watch(this,ctx,IdleStackSupport.queueChoice(prefs),canShow,activityCount);
   int choice=IdleStackSupport.resolve(this,prefs,canShow,activityCount,idle);
   PickUpLaterBridge.placement(idleExtra,choice);
+  if(!canShow||activityCount>0||choice!=CoverIdleChoice.POCKET)hidePocketActions();
   idle=idle&&choice==CoverIdleChoice.EVENT;
   boolean extra=choice==CoverIdleChoice.PICK_UP_LATER||canShow&&activityCount==0&&(choice==CoverIdleChoice.POCKET||choice==CoverIdleChoice.BATTERY||choice==CoverIdleChoice.PIXEL);
   watchIdleBattery(canShow&&activityCount==0&&(idle||extra));
@@ -2291,6 +2311,7 @@ final class DirectCoverOverlay extends FrameLayout {
   if(event.getKeyCode()==KeyEvent.KEYCODE_BACK){
    if(quickSettings!=null){if(event.getAction()==KeyEvent.ACTION_UP)dismissQuick(null);return true;}
    if(agendaPopup!=null){if(event.getAction()==KeyEvent.ACTION_UP)dismissAgenda();return true;}
+   if(noticePopup==null&&!searching&&pocketExpanded){if(event.getAction()==KeyEvent.ACTION_UP)togglePocketActions();return true;}
    if(noticePopup==null&&!searching&&PickUpLaterBridge.back(this,idleExtra,event))return true;
    if(noticePopup==null&&!searching&&eventExpanded){if(event.getAction()==KeyEvent.ACTION_UP)toggleIdleCalendarEvent();return true;}
    if(noticePopup==null&&!searching&&gridShowing()&&(gridHome.inDrawer()||gridHome.editing())){
@@ -2303,7 +2324,7 @@ final class DirectCoverOverlay extends FrameLayout {
  }
  boolean lightSurface(){return palette.light;}
  boolean showingHomeSurface(){return page==HOME&&!searching&&folder<0&&noticePopup==null&&agendaPopup==null&&quickSettings==null&&(!gridShowing()||!gridHome.inDrawer());}
- boolean hasBackTarget(){return !showingHomeSurface()||eventExpanded||PickUpLaterBridge.expandedHeight(idleExtra)>0;}
+ boolean hasBackTarget(){return !showingHomeSurface()||eventExpanded||pocketExpanded||PickUpLaterBridge.expandedHeight(idleExtra)>0;}
  boolean handleBack(){return hasBackTarget()&&dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_BACK));}
  void refreshInstalledApps(){if(!closed)worker.submit(this::load);}
  void refreshVisibleContent(){if(!closed&&connected){syncNoticeObserver();refreshNoticeRows();updateGlance(true);updateMedia();}}
@@ -2351,6 +2372,7 @@ final class DirectCoverOverlay extends FrameLayout {
   if(state.canNext)compactControl(controls,R.drawable.widget_player_next,0,"Next",()->WidgetLiveMedia.coverAction(ctx,"next",state.key));
  }
  void resetForReturn(){
+  hidePocketActions();
   if(searching)toggleSearch(false);
   scrubPreview=null;drawerAnchor=null;drawerFallback=false;drawerOffset=0;rail.dragging=false;railOwnsTouch=false;rail.useSide(left);rail.stopMotion();
   list.setAlpha(1);favoriteHeader.setAlpha(1);showPage(HOME);

@@ -39,7 +39,7 @@ public final class DirectCoverHomePolicyTest{
   expect(false,DirectCoverHomePolicy.isOverviewActivity("com.example.CoverMainActivity"));
   expect(true,DirectCoverHomePolicy.usageStart(1000,false)==1000);
   expect(true,DirectCoverHomePolicy.usageStart(1000,true)==1350);
-  expect(true,DirectCoverHomePolicy.homeDelay(true)>DirectCoverHomePolicy.homeDelay(false));
+  expect(true,DirectCoverHomePolicy.homeDelay(true)==220&&DirectCoverHomePolicy.homeDelay(false)==60);
   expect(true,DirectCoverHomePolicy.yieldToExternal(true,false,"com.sec.android.app.camera","CameraActivity"));
   expect(true,DirectCoverHomePolicy.yieldToExternal(true,false,"chat.app","ThreadActivity"));
   expect(true,DirectCoverHomePolicy.yieldToExternal(true,false,system,"SubScreenNotificationActivity"));
